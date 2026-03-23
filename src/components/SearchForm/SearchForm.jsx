@@ -9,7 +9,7 @@ export function SearchForm({ onSubmit }) {
   const navigate = useNavigate();
   const { setSearchParams } = useBooking();
   const [formData, setFormData] = useState({
-    origin: '',
+    origin: typeof window === 'undefined' ? 'DEL' : '',
     destination: '',
     date: '',
     passengers: 1,
