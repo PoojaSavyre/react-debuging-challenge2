@@ -52,14 +52,13 @@ export function SearchForm({ onSubmit }) {
     () => AIRPORTS.map((a) => ({ value: a.code, label: `${a.code} - ${a.city}` })),
     []
   );
+
   const destinationOptions = useMemo(
     () =>
-      formData.origin
-        ? AIRPORTS.filter((a) => a.code !== formData.origin).map((a) => ({
-            value: a.code,
-            label: `${a.code} - ${a.city}`,
-          }))
-        : AIRPORTS.map((a) => ({ value: a.code, label: `${a.code} - ${a.city}` })),
+      AIRPORTS.filter((a) => a.code !== formData.origin).map((a) => ({
+        value: a.code,
+        label: `${a.code} - ${a.city}`,
+      })),
     [formData.origin]
   );
 
