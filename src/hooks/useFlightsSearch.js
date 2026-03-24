@@ -53,7 +53,7 @@ export function useFlightsSearch(searchParams) {
   const sortedFlights = useMemo(() => {
     const list = flights || [];
     return [...list].sort((a, b) => {
-      if (sortBy === 'price') return a.price - b.price;
+      if (sortBy === 'price') return b.price - a.price; 
       return new Date(a.departure) - new Date(b.departure);
     });
   }, [flights, sortBy]);

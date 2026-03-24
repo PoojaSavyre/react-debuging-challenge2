@@ -1,0 +1,12 @@
+{
+  "description": "The flight search results are sorted by price in descending order instead of ascending order when 'price' sort option is selected.",
+  "expectedOutcome": "When the bug is fixed, the React Server-Side Data Fetching flow should work correctly: user actions should produce the expected results, and the application should display correct data and respond properly.",
+  "hint": "Search for the bug in useFlightsSearch.js and verify the logic handles the failing case correctly.",
+  "difficulty": "Medium",
+  "competency": "React Server-Side Data Fetching",
+  "bugFilePath": "src/hooks/useFlightsSearch.js",
+  "solution": "The root cause is a logic error in src/hooks/useFlightsSearch.js. The fix should correct the condition or return value so the application behaves as expected. Verify the change resolves the failing scenario.",
+  "solutionCode": "return [...list].sort((a, b) => {\n  if (sortBy === 'price') return a.price - b.price;\n  return new Date(a.departure) - new Date(b.departure);\n});",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
