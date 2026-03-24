@@ -15,7 +15,7 @@ export function useFlightsSearch(searchParams) {
 
   useEffect(() => {
     if (!searchParams?.origin || !searchParams?.destination) return;
-    cancelledRef.current = false;
+    // cancelledRef.current = false;
     dispatch({ type: 'SET_LOADING', payload: true });
 
     const origin = encodeURIComponent(searchParams.origin.toUpperCase());
