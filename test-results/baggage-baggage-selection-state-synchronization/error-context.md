@@ -1,0 +1,67 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "SkyBook" [ref=e6] [cursor=pointer]:
+          - /url: /
+        - link "Search" [ref=e7] [cursor=pointer]:
+          - /url: /search
+        - link "About" [ref=e8] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e9] [cursor=pointer]:
+          - /url: /contact
+        - link "Help" [ref=e10] [cursor=pointer]:
+          - /url: /help
+        - link "Destinations" [ref=e11] [cursor=pointer]:
+          - /url: /destinations
+        - link "Offers" [ref=e12] [cursor=pointer]:
+          - /url: /offers
+        - link "My Bookings" [ref=e13] [cursor=pointer]:
+          - /url: /my-bookings
+      - button "Log in" [ref=e15] [cursor=pointer]
+  - main [ref=e16]:
+    - generic [ref=e18]:
+      - heading "DEL → BOM" [level=1] [ref=e19]
+      - paragraph [ref=e20]: 3 flight(s) found
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - heading "Choose a flight" [level=2] [ref=e23]
+        - generic [ref=e24]:
+          - generic [ref=e25]: Sort by
+          - combobox "Sort by" [ref=e26]:
+            - option "Departure time" [selected]
+            - option "Price"
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: SkyWings SW101
+          - generic [ref=e31]: DEL → BOM · 12 seats left
+        - generic [ref=e32]:
+          - generic [ref=e33]: 08:00 am → 10:15 am
+          - generic [ref=e34]: 2h 15m
+        - generic [ref=e35]: ₹4,500
+        - link "Select" [ref=e36] [cursor=pointer]:
+          - /url: /flight/FL-101
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: JetFast JF202
+          - generic [ref=e41]: DEL → BOM · 8 seats left
+        - generic [ref=e42]:
+          - generic [ref=e43]: 02:30 pm → 04:45 pm
+          - generic [ref=e44]: 2h 15m
+        - generic [ref=e45]: ₹5,200
+        - link "Select" [ref=e46] [cursor=pointer]:
+          - /url: /flight/FL-102
+      - generic [ref=e48]:
+        - generic [ref=e49]:
+          - generic [ref=e50]: SkyWings SW103
+          - generic [ref=e51]: DEL → BOM · 15 seats left
+        - generic [ref=e52]:
+          - generic [ref=e53]: 06:00 pm → 08:15 pm
+          - generic [ref=e54]: 2h 15m
+        - generic [ref=e55]: ₹4,800
+        - link "Select" [ref=e56] [cursor=pointer]:
+          - /url: /flight/FL-103
+```

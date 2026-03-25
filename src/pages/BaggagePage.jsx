@@ -51,9 +51,14 @@ export function BaggagePage() {
   }, []);
 
   const handleContinue = () => {
-    setBaggageItems(selectedItems);
     navigate('/review');
   };
+
+  const handleItemClick = useCallback((item) => {
+    if (!selectedItems.some((s) => s.id === item.id)) {
+      setSelectedItems((prev) => [...prev, item]);
+    }
+  }, [selectedItems]);
 
   return (
     <>
@@ -88,13 +93,15 @@ export function BaggagePage() {
         )}
       </div>
       <div style={{ marginTop: '1rem' }}>
-        <p style={{ marginBottom: '0.5rem' }}>Available options (drag to add):</p>
+        <p style={{ marginBottom: '0.5rem' }}>Available options (drag or click to add):</p>
         {BAGGAGE_OPTIONS.map((item) => (
           <div
             key={item.id}
             className="draggable-baggage"
             draggable
             onDragStart={(e) => handleDragStart(e, item)}
+            onClick={() => handleItemClick(item)}
+            style={{ cursor: 'pointer' }}
           >
             {item.label} – {item.weight}
           </div>
