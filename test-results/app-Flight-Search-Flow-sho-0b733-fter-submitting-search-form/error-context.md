@@ -1,0 +1,65 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "SkyBook" [ref=e6] [cursor=pointer]:
+          - /url: /
+        - link "Search" [ref=e7] [cursor=pointer]:
+          - /url: /search
+        - link "About" [ref=e8] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e9] [cursor=pointer]:
+          - /url: /contact
+        - link "Help" [ref=e10] [cursor=pointer]:
+          - /url: /help
+        - link "Destinations" [ref=e11] [cursor=pointer]:
+          - /url: /destinations
+        - link "Offers" [ref=e12] [cursor=pointer]:
+          - /url: /offers
+        - link "My Bookings" [ref=e13] [cursor=pointer]:
+          - /url: /my-bookings
+      - button "Log in" [ref=e15] [cursor=pointer]
+  - main [ref=e16]:
+    - generic [ref=e18]:
+      - heading "Search flights" [level=1] [ref=e19]
+      - paragraph [ref=e20]: Enter your trip details to find and compare flights.
+    - search "Flight search" [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: From *
+        - combobox "From *" [ref=e26]:
+          - option "Select origin" [selected]
+          - option "DEL - Delhi"
+          - option "BOM - Mumbai"
+          - option "BLR - Bangalore"
+          - option "MAA - Chennai"
+          - option "CCU - Kolkata"
+          - option "PNQ - Pune"
+          - option "HYD - Hyderabad"
+          - option "COK - Kochi"
+          - option "GOI - Goa"
+          - option "AMD - Ahmedabad"
+      - generic [ref=e27]:
+        - generic [ref=e28]: To *
+        - combobox "To *" [ref=e29]:
+          - option "Select destination" [selected]
+          - option "DEL - Delhi"
+          - option "BOM - Mumbai"
+          - option "BLR - Bangalore"
+          - option "MAA - Chennai"
+          - option "CCU - Kolkata"
+          - option "PNQ - Pune"
+          - option "HYD - Hyderabad"
+          - option "COK - Kochi"
+          - option "GOI - Goa"
+          - option "AMD - Ahmedabad"
+      - generic [ref=e30]:
+        - generic [ref=e31]: Date *
+        - textbox "Date *" [ref=e32]
+      - generic [ref=e33]:
+        - generic [ref=e34]: Passengers
+        - spinbutton "Passengers" [ref=e35]: "1"
+      - button "Search Flights" [ref=e36] [cursor=pointer]
+```

@@ -43,7 +43,7 @@ export function BookingProvider({ children }) {
   }, [state]);
 
   const setSearchParams = useCallback((params) => {
-    dispatch({ type: 'SET_SEARCH_PARAMS', payload: params });
+    dispatch({ type: 'SET_SEARCH_PARAMS', payload: null });
   }, []);
 
   const setSelectedFlight = useCallback((flight) => {

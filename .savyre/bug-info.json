@@ -1,0 +1,12 @@
+{
+  "description": "The `setSearchParams` function in `BookingProvider` incorrectly dispatches a `null` payload instead of the provided parameters, causing search parameters to be reset whenever they are set.",
+  "expectedOutcome": "When the bug is fixed, the React Data Fetching Strategies flow should work correctly: user actions should produce the expected results, and the application should display correct data and respond properly.",
+  "hint": "Search for the bug in BookingContext.jsx and verify the logic handles the failing case correctly.",
+  "difficulty": "Medium",
+  "competency": "React Data Fetching Strategies",
+  "bugFilePath": "src/context/BookingContext.jsx",
+  "solution": "The root cause is a logic error in src/context/BookingContext.jsx. The fix should correct the condition or return value so the application behaves as expected. Verify the change resolves the failing scenario.",
+  "solutionCode": "```45:48:src/context/BookingContext.jsx\n  const setSearchParams = useCallback((params) => {\n    dispatch({ type: 'SET_SEARCH_PARAMS', payload: params });\n  }, []);\n```",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
