@@ -18,7 +18,8 @@ export function FlightDetailPage() {
     setError(null);
     apiRequest(`api/flights/${encodeURIComponent(flightId)}`)
       .then((data) => {
-        if (!cancelled) setFlight(data);
+        const { price, ...flightWithoutPrice } = data;
+        if (!cancelled) setFlight(flightWithoutPrice);
       })
       .catch((err) => {
         if (!cancelled) setError(err.message || 'Failed to load flight');
@@ -85,7 +86,9 @@ export function FlightDetailPage() {
               <div className="flight-card-airline">{flight.airline} {flight.flightNumber}</div>
               <div className="flight-card-route">{flight.origin} → {flight.destination}</div>
             </div>
-            <div className="flight-card-price">₹{flight.price.toLocaleString()}</div>
+            <div className="flight-card-price">
+              {flight.price ? `₹${flight.price.toLocaleString()}` : 'Price not available'}
+            </div>
           </div>
           <p>Departure: {dep.toLocaleString()}</p>
           <p>Arrival: {arr.toLocaleString()}</p>
