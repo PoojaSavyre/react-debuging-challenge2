@@ -83,16 +83,38 @@ export function BookingProvider({ children }) {
     dispatch({ type: 'RESET_BOOKING' });
   }, []);
 
-  const value = {
-    ...state,
-    setSearchParams,
-    setSelectedFlight,
-    setPassengers,
-    setSelectedSeat,
-    setBaggageItems,
-    confirmBooking,
-    resetBooking,
-  };
+  const value = useMemo(
+    () => ({
+      searchParams: state.searchParams,
+      selectedFlight: state.selectedFlight,
+      passengers: state.passengers,
+      selectedSeats: state.selectedSeats,
+      baggageItems: state.baggageItems,
+      bookingId: state.bookingId,
+      setSearchParams,
+      setSelectedFlight,
+      setPassengers,
+      setSelectedSeat,
+      setBaggageItems,
+      confirmBooking,
+      resetBooking,
+    }),
+    [
+      state.searchParams,
+      state.selectedFlight,
+      state.passengers,
+      state.selectedSeats,
+      state.baggageItems,
+      state.bookingId,
+      setSearchParams,
+      setSelectedFlight,
+      setPassengers,
+      setSelectedSeat,
+      setBaggageItems,
+      confirmBooking,
+      resetBooking,
+    ]
+  );
 
   return (
     <BookingContext.Provider value={value}>
