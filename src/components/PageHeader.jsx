@@ -1,11 +1,11 @@
 import React from 'react';
 
-export function PageHeader({ title, subtitle }) {
+export function PageHeader() {
   return (
     <header className="page-header">
       <div className="page-header-inner container">
-        <h1 className="page-header-title">{title}</h1>
-        {subtitle && <p className="page-header-subtitle">{subtitle}</p>}
+        <h1 className="page-header-title">SkyBook</h1>
+        <p className="page-header-subtitle">Your trusted travel partner</p>
       </div>
     </header>
   );

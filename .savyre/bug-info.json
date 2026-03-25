@@ -1,0 +1,12 @@
+{
+  "description": "When the user interacts with the affected part of the app, what they see or can do does not match what should happen — for example wrong or missing data, a button that does nothing, or a step that resets unexpectedly.",
+  "expectedOutcome": "Users should see the correct title and subtitle specific to each page, reflecting the unique content or purpose of that page.",
+  "hint": "Search for the bug in PageHeader.jsx and verify the logic handles the failing case correctly.",
+  "difficulty": "Medium",
+  "competency": "React Component Composition",
+  "bugFilePath": "src/components/PageHeader.jsx",
+  "solution": "The root cause is a logic error in src/components/PageHeader.jsx. The fix should correct the condition or return value so the application behaves as expected. Verify the change resolves the failing scenario.",
+  "solutionCode": "import React from 'react';\n\nexport function PageHeader({ title, subtitle }) {\n  return (\n    <header className=\"page-header\">\n      <div className=\"page-header-inner container\">\n        <h1 className=\"page-header-title\">{title}</h1>\n        <p className=\"page-header-subtitle\">{subtitle}</p>\n      </div>\n    </header>\n  );\n}",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
