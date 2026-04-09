@@ -1,6 +1,6 @@
 {
-  "description": "In the Component Architecture screen, after the user types into the form fields and submits the form, the summary list or next page shows wrong or stale rows that do not match what they just entered. Instead, the visible table or summary should line up with the latest query.",
-  "expectedOutcome": "After the fix, when the user types the same inputs and submits the form again, the list on the summary screen should update correctly and must show accurate rows that reflect the latest submit without missing or outdated entries.",
+  "description": "Flight search destination is a free-text field while origin is a code-only dropdown, so submitted searches don’t reliably use valid destination airport codes and results don’t match the trip the user intended.",
+  "expectedOutcome": "After the fix, To behaves like From: both are dropdowns backed by airport options, submitted origin and destination are always valid IATA codes, and the search results page reflects that route.",
   "hint": "Compare the 'From' and 'To' fields in `src/components/SearchForm/SearchForm.jsx`. Notice that while both use the `SearchFormField` component, the 'To' field is missing a crucial prop that provides the list of selectable options.\n\n(Investigation breadcrumb: earlier metadata referenced SearchForm.jsx — this was moved here to keep description/expectedOutcome candidate-facing.)",
   "difficulty": "Easy",
   "competency": "Component Architecture",
