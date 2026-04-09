@@ -83,7 +83,6 @@ export function SearchForm({ onSubmit }) {
         error={errors.destination}
         placeholder="Select destination"
         required
-        options={destinationOptions}
       />
       <SearchFormField
         label="Date"

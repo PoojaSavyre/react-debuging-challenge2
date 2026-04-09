@@ -1,0 +1,12 @@
+{
+  "description": "In the Component Architecture screen, after the user types into the form fields and submits the form, the summary list or next page shows wrong or stale rows that do not match what they just entered. Instead, the visible table or summary should line up with the latest query.",
+  "expectedOutcome": "After the fix, when the user types the same inputs and submits the form again, the list on the summary screen should update correctly and must show accurate rows that reflect the latest submit without missing or outdated entries.",
+  "hint": "Compare the 'From' and 'To' fields in `src/components/SearchForm/SearchForm.jsx`. Notice that while both use the `SearchFormField` component, the 'To' field is missing a crucial prop that provides the list of selectable options.\n\n(Investigation breadcrumb: earlier metadata referenced SearchForm.jsx — this was moved here to keep description/expectedOutcome candidate-facing.)",
+  "difficulty": "Easy",
+  "competency": "Component Architecture",
+  "bugFilePath": "src/components/SearchForm/SearchForm.jsx",
+  "solution": "In `src/components/SearchForm/SearchForm.jsx`, add the `options={destinationOptions}` prop to the `SearchFormField` component where `name=\"destination\"` (around line 86).",
+  "solutionCode": "<SearchFormField\n        label=\"To\"\n        name=\"destination\"\n        value={formData.destination}\n        onChange={(e) => handleChange('destination', e.target.value)}\n        error={errors.destination}\n        placeholder=\"Select destination\"\n        required\n        options={destinationOptions}\n      />",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
