@@ -1,0 +1,12 @@
+{
+  "description": "In the primary user flow, after the user types into the form fields and submits, the summary list or next page shows wrong or stale rows that do not match what they just entered.",
+  "expectedOutcome": "After the fix, when the user types the same inputs and submits the form again, the summary screen should update correctly and must show accurate rows that reflect the latest submitted values.",
+  "hint": "Check how the 'passengers' data is being prepared in the 'confirmBooking' function within 'src/context/BookingContext.jsx'. Compare the format of the data being sent to the server with what the server's API endpoint in 'server/routes/bookings.js' expects.",
+  "difficulty": "Medium",
+  "competency": "React Server Side Rendering",
+  "bugFilePath": "src/context/BookingContext.jsx",
+  "solution": "In 'src/context/BookingContext.jsx', the 'confirmBooking' function incorrectly transforms the 'passengers' array into an object ('buggedPassengers') before sending it to the server. To fix this, remove the transformation logic and send the 'current.passengers' array directly in the API request body.",
+  "solutionCode": "// We are sending 'passengers' as an array as expected by the server.\n    const response = await apiRequest('api/bookings', {\n      method: 'POST',\n      body: JSON.stringify({\n        flightId: current.selectedFlight?.id,\n        passengers: current.passengers,\n        selectedSeats: current.selectedSeats,\n        baggageItems: current.baggageItems,\n      }),\n    });",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/booking.spec.js - Playwright tests for fail-then-pass validation"
+}

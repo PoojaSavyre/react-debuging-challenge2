@@ -65,11 +65,18 @@ export function BookingProvider({ children }) {
   const confirmBooking = useCallback(async () => {
     const { apiRequest } = await import('../api/client');
     const current = stateRef.current;
+    // The client-side state is not correctly synchronized with the server's expectations.
+    // We are sending 'passengers' as an object instead of an array.
+    const buggedPassengers = current.passengers.reduce((acc, p) => {
+      acc[p.id] = p;
+      return acc;
+    }, {});
+
     const response = await apiRequest('api/bookings', {
       method: 'POST',
       body: JSON.stringify({
         flightId: current.selectedFlight?.id,
-        passengers: current.passengers,
+        passengers: buggedPassengers, 
         selectedSeats: current.selectedSeats,
         baggageItems: current.baggageItems,
       }),
