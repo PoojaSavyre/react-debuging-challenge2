@@ -1,6 +1,6 @@
 {
-  "description": "During passenger form in the React logic Form Management experience, after the user submits a search, changes sorting, or adjusts filters on the results screen, the list or summary does not match what they just selected.",
-  "expectedOutcome": "After the fix, when the user repeats those steps during passenger form, the results on the page should update and must reflect the latest search, sort order, or filter choice.",
+  "description": "When the user fills the passenger form and clicks Continue to seat selection without completing all required fields, no inline validation messages appear under the invalid inputs. Instead, they should see clear messages explaining what is wrong before they can move on.",
+  "expectedOutcome": "When the user submits the same form with missing or invalid required fields, inline error messages should display next to those fields on the page, and the user must be able to see what to correct before continuing.",
   "hint": "Open \"PassengerFormPage.jsx\" and trace what happens after the user submits the form or clicks the primary button; compare the rendered list or summary on the next screen with the values they just typed into the form fields.",
   "difficulty": "Medium",
   "competency": "React Hook Form Management",
