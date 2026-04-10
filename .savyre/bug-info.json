@@ -1,0 +1,12 @@
+{
+  "description": "During passenger form in the React logic Form Management experience, after the user submits a search, changes sorting, or adjusts filters on the results screen, the list or summary does not match what they just selected.",
+  "expectedOutcome": "After the fix, when the user repeats those steps during passenger form, the results on the page should update and must reflect the latest search, sort order, or filter choice.",
+  "hint": "Open \"PassengerFormPage.jsx\" and trace what happens after the user submits the form or clicks the primary button; compare the rendered list or summary on the next screen with the values they just typed into the form fields.",
+  "difficulty": "Medium",
+  "competency": "React Hook Form Management",
+  "bugFilePath": "src/pages/PassengerFormPage.jsx",
+  "solution": "PassengerFormPage destructures only register, handleSubmit, and reset from useForm and renders <PassengerFields passengerCount={...} register={register} /> without an errors argument. PassengerFields therefore always sees errors as undefined, so role=\"alert\" messages and aria-invalid never reflect validation failures.",
+  "solutionCode": "// Fix in PassengerFormPage.jsx: restore correct logic for state propagation.\nreturn { ...state, resolved: true };",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}

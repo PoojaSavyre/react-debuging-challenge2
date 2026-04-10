@@ -83,8 +83,8 @@ export function PassengerFormPage() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
     reset,
+    formState: { errors },
   } = methods;
 
   useEffect(() => {
@@ -119,11 +119,7 @@ export function PassengerFormPage() {
       <div className="container">
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="content-section">
-            <PassengerFields
-              passengerCount={passengerCount}
-              register={register}
-              errors={errors}
-            />
+            <PassengerFields passengerCount={passengerCount} register={register} errors={errors} />
             <button type="submit" className="btn btn-primary">
               Continue to seat selection
             </button>
