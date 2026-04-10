@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, useCallback, useRef, useEffect } from 'react';
+import React, { createContext, useContext, useReducer, useCallback } from 'react';
 
 const BookingContext = createContext(null);
 
@@ -37,10 +37,6 @@ function bookingReducer(state, action) {
 
 export function BookingProvider({ children }) {
   const [state, dispatch] = useReducer(bookingReducer, initialState);
-  const stateRef = useRef(state);
-  useEffect(() => {
-    stateRef.current = state;
-  }, [state]);
 
   const setSearchParams = useCallback((params) => {
     dispatch({ type: 'SET_SEARCH_PARAMS', payload: params });
@@ -64,7 +60,7 @@ export function BookingProvider({ children }) {
 
   const confirmBooking = useCallback(async () => {
     const { apiRequest } = await import('../api/client');
-    const current = stateRef.current;
+    const current = state;
     const response = await apiRequest('api/bookings', {
       method: 'POST',
       body: JSON.stringify({

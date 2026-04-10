@@ -1,0 +1,12 @@
+{
+  "description": "When a user fills out the booking form and clicks the 'Confirm Booking' button, the booking is processed with outdated information. Instead of using the latest details entered by the user, the system uses previous or default values, leading to incorrect booking details being submitted.",
+  "expectedOutcome": "When the user fills out the booking form and clicks 'Confirm Booking', the system should process the booking using the most recent details entered. The booking confirmation must reflect the updated information provided by the user.",
+  "hint": "Check the confirmBooking function in src/context/BookingContext.jsx, particularly how it accesses the state.",
+  "difficulty": "Medium",
+  "competency": "React State Synchronization",
+  "bugFilePath": "src/context/BookingContext.jsx",
+  "solution": "The root cause is the confirmBooking function using a stale state reference because it was relying on stateRef, which was removed. The fix involves directly using the current state in the confirmBooking function, ensuring it always has the latest state values.",
+  "solutionCode": "import React, { createContext, useContext, useReducer, useCallback, useRef, useEffect } from 'react';\n\nconst BookingContext = createContext(null);\n\nfunction bookingReducer(state, action) {\n  // reducer logic\n}\n\nexport function BookingProvider({ children }) {\n  const [state, dispatch] = useReducer(bookingReducer, initialState);\n\n  const setSearchParams = useCallback((params) => {\n    dispatch({ type: 'SET_SEARCH_PARAMS', payload: params });\n  }, []);\n\n  const confirmBooking = useCallback(async () => {\n    const { apiRequest } = await import('../api/client');\n    const current = state;\n    const response = await apiRequest('api/bookings', {\n      method: 'POST',\n      body: JSON.stringify({\n        // booking data\n      })\n    });\n    // handle response\n  }, [state]);\n\n  return (\n    <BookingContext.Provider value={{ state, setSearchParams, confirmBooking }}>\n      {children}\n    </BookingContext.Provider>\n  );\n}",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
