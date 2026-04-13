@@ -1,0 +1,12 @@
+{
+  "description": "During flight search in the React Server Side Rendering experience, after the user submits a search, changes sorting, or adjusts filters on the results screen, the list or summary does not match what they just selected.",
+  "expectedOutcome": "After the fix, when the user repeats those steps during flight search, the results on the page should update and must reflect the latest search, sort order, or filter choice.",
+  "hint": "Check the server/routes/flights.js file, specifically the section where the server response delay is implemented.",
+  "difficulty": "Medium",
+  "competency": "React Server Side Rendering",
+  "bugFilePath": "server/routes/flights.js",
+  "solution": "The root cause is the immediate setting of loading to false before the API request completes, because the server introduces a delay. The fix involves ensuring that the loading state remains true until the API request is fully resolved, which can be done by removing the premature SET_LOADING false and managing the loading state correctly in the finally block.",
+  "solutionCode": "const { getFlightsByRoute, getFlightById } = require('../data/store');\n\nconst router = express.Router();\n\nfunction flightsListDelayMs() {\n  const n = Number(process.env.E2E_FLIGHTS_DELAY_MS || 0);\n  return Number.isFinite(n) && n > 0 ? n : 0;\n}\n\nrouter.get('/', async (req, res) => {\n  const waitMs = flightsListDelayMs();\n  if (waitMs > 0) {\n    await new Promise((resolve) => setTimeout(resolve, waitMs));\n  }\n  const { origin, destination } = req.query;\n  if (!origin || !destination) {\n    return res.status(400).json({ error: 'origin and destination are required' });\n  }\n  const flights = await getFlightsByRoute(origin, destination);\n  res.json(flights);\n});",
+  "playwrightTests": "Initially, the test will fail because the loading indicator disappears too soon, but after fixing the loading state management, the test will pass as the indicator remains visible until results are shown.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
