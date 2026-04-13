@@ -1,0 +1,12 @@
+{
+  "description": "When using the search feature, if you select a travel date and then change the destination, the travel date field unexpectedly clears itself. This forces you to re-enter the date every time you adjust the destination. Instead, the travel date should remain unchanged when only the destination is modified.",
+  "expectedOutcome": "After selecting a travel date and changing the destination, the travel date should persist and remain visible in the field. The page should not refresh or reset the date field unnecessarily when only the destination is updated.",
+  "hint": "Open \"SearchForm.jsx\" and trace what happens after the user submits the form or clicks the primary button; compare the rendered list or summary on the next screen with the values they just typed into the form fields.",
+  "difficulty": "Medium",
+  "competency": "React Component Optimization",
+  "bugFilePath": "src/components/SearchForm/SearchForm.jsx",
+  "solution": "Remove the `useEffect` that resets `date` whenever `origin` or `destination` updates. Keep date in local form state and update it only through the date field’s `onChange` (and any explicit product rule, e.g. clearing destination when it matches the new origin, which already lives in `handleChange`). If a reset is ever required, gate it on a specific condition (for example only when the origin changes) instead of blanketing both fields.",
+  "solutionCode": "Remove the useEffect that calls setFormData((prev) => ({ ...prev, date: '' })) with [formData.origin, formData.destination] as dependencies. Keep date only in form state updated via the date field onChange.",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}

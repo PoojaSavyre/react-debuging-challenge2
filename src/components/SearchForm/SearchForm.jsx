@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 import { useBooking } from '../../context/BookingContext';
@@ -15,6 +15,10 @@ export function SearchForm({ onSubmit }) {
     passengers: 1,
   });
   const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, date: '' }));
+  }, [formData.origin, formData.destination]);
 
   const validate = () => {
     const newErrors = {};
