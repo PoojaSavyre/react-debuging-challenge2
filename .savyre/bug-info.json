@@ -1,0 +1,12 @@
+{
+  "description": "When a user performs a flight search by entering their search criteria and clicking the search button, the page loads but does not display any flight results. Instead, the page remains blank where the flight information should appear. Users expect to see a list of flights sorted according to their selected criteria.",
+  "expectedOutcome": "After a user performs a flight search and the page loads, it should display a list of flights that are sorted according to the user's selected criteria.",
+  "hint": "Check the return statement in src/hooks/useFlightsSearch.js to ensure all necessary values, including sortedFlights, are returned.",
+  "difficulty": "Medium",
+  "competency": "React Custom Hooks",
+  "bugFilePath": "src/hooks/useFlightsSearch.js",
+  "solution": "The root cause of the issue is that the custom hook useFlightsSearch does not return the sortedFlights value. This causes the SearchResultsPage to not display any flights because it relies on this value. The fix involves adding sortedFlights to the return statement of the hook, ensuring that the component receives the necessary data to render the flight list.",
+  "solutionCode": "export function useFlightsSearch(searchParams) {\n  // ... other code\n  return {\n    flights,\n    loading,\n    sortBy,\n    setSortBy,\n    sortedFlights,\n  };\n}",
+  "playwrightTests": "Initially, the test for displaying sorted flights will fail because the sortedFlights value is not returned by the hook. After fixing the return statement, the test will pass, confirming that the flights are displayed correctly.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}

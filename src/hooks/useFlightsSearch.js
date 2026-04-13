@@ -63,6 +63,5 @@ export function useFlightsSearch(searchParams) {
     loading,
     sortBy,
     setSortBy,
-    sortedFlights,
   };
 }
