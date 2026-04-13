@@ -9,6 +9,7 @@ import { apiRequest } from '../api/client';
 export function useFlightsSearch(searchParams) {
   const dispatch = useDispatch();
   const flights = useSelector((state) => state.flights);
+  const flightsError = useSelector((state) => state.flightsError);
   const loading = useSelector((state) => state.loading);
   const sortBy = useSelector((state) => state.sortBy);
   const cancelledRef = useRef(false);
@@ -17,6 +18,7 @@ export function useFlightsSearch(searchParams) {
     if (!searchParams?.origin || !searchParams?.destination) return;
     cancelledRef.current = false;
     dispatch({ type: 'SET_LOADING', payload: true });
+    dispatch({ type: 'SET_FLIGHTS_ERROR', payload: null });
 
     const origin = encodeURIComponent(searchParams.origin.toUpperCase());
     const destination = encodeURIComponent(searchParams.destination.toUpperCase());
@@ -25,6 +27,7 @@ export function useFlightsSearch(searchParams) {
       .then((list) => {
         if (!cancelledRef.current) {
           dispatch({ type: 'SET_FLIGHTS', payload: list });
+          dispatch({ type: 'SET_FLIGHTS_ERROR', payload: null });
         }
       })
       .catch(() => {
@@ -60,6 +63,7 @@ export function useFlightsSearch(searchParams) {
 
   return {
     flights,
+    flightsError,
     loading,
     sortBy,
     setSortBy,

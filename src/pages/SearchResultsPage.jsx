@@ -7,7 +7,7 @@ import { PageHeader } from '../components/PageHeader';
 
 export function SearchResultsPage() {
   const { searchParams } = useBooking();
-  const { loading, sortBy, setSortBy, sortedFlights } = useFlightsSearch(searchParams);
+  const { loading, flightsError, sortBy, setSortBy, sortedFlights } = useFlightsSearch(searchParams);
 
   const handleSortChange = useCallback(
     (e) => {
@@ -42,6 +42,22 @@ export function SearchResultsPage() {
         <div className="container">
           <div className="content-section" style={{ textAlign: 'center', padding: '3rem' }}>
             <p className="content-lead">Loading flights...</p>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (flightsError) {
+    return (
+      <>
+        <PageHeader
+          title="Search unavailable"
+          subtitle={`Flights from ${searchParams.origin} to ${searchParams.destination}`}
+        />
+        <div className="container">
+          <div className="content-section" data-testid="flights-search-error" role="alert">
+            <p className="content-lead">{flightsError}</p>
           </div>
         </div>
       </>
