@@ -1,0 +1,12 @@
+{
+  "description": "When a user enters booking information on the home page and then navigates to the search page, the booking details are lost, and the form appears empty. Instead, the user expects their previously entered booking information to remain visible and unchanged when they move to the search page.",
+  "expectedOutcome": "When the user enters booking information on the home page and navigates to the search page, the booking details should persist and display correctly, allowing the user to continue without needing to re-enter their data.",
+  "hint": "Check the BookingProvider setup in src/main.jsx, specifically how it handles route changes.",
+  "difficulty": "Medium",
+  "competency": "React State Synchronization",
+  "bugFilePath": "src/main.jsx",
+  "solution": "The root cause is the use of key={pathname} in BookingProviderByRoute, which causes the BookingProvider to remount on every route change. This clears the BookingContext state. The fix is to remove key={pathname} so that the provider does not remount unnecessarily, preserving the state across navigation.",
+  "solutionCode": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport { Provider } from 'react-redux';\nimport { BrowserRouter } from 'react-router-dom';\nimport App from './App';\nimport { store } from './store';\nimport { BookingProvider } from './context/BookingContext';\nimport { AuthProvider } from './context/AuthContext';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')).render(\n  <React.StrictMode>\n    <Provider store={store}>\n      <BrowserRouter>\n        <AuthProvider>\n          <BookingProvider>\n            <App />\n          </BookingProvider>\n        </AuthProvider>\n      </BrowserRouter>\n    </Provider>\n  </React.StrictMode>\n);",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/app.spec.js - Playwright tests for fail-then-pass validation"
+}
