@@ -1,0 +1,12 @@
+{
+  "description": "When a user changes the number of passengers in the form, the form fields do not reset to reflect the new number of passengers. This causes confusion as the form retains the previous passenger details.",
+  "expectedOutcome": "The form should reset and display fields corresponding to the updated number of passengers whenever the passenger count is changed.",
+  "hint": "Check the useEffect in src/pages/PassengerFormPage.jsx that handles form resetting when passengerCount changes.",
+  "difficulty": "Medium",
+  "competency": "React Hook Form Management",
+  "bugFilePath": "src/pages/PassengerFormPage.jsx",
+  "solution": "The root cause is the useEffect calling reset() without arguments, which does not reset the form to the current defaultValues. The fix is to call reset(defaultValues) to ensure the form reflects the updated passenger count.",
+  "solutionCode": "useEffect(() => {\n  reset(defaultValues);\n}, [passengerCount, reset]);",
+  "playwrightTests": "Playwright tests should fail before the fix and pass after the fix for the same scenario.",
+  "playwrightTestSnippets": "tests/passenger-form-reset.spec.js"
+}

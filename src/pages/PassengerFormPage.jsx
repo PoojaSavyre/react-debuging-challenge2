@@ -60,7 +60,7 @@ function PassengerFields({ passengerCount, register, errors }) {
 
 export function PassengerFormPage() {
   const navigate = useNavigate();
-  const { selectedFlight, searchParams, setPassengers } = useBooking();
+  const { selectedFlight, searchParams, setPassengers, setSearchParams } = useBooking();
   const passengerCount = Math.min(9, Math.max(1, Number(searchParams?.passengers) || 1));
 
   const defaultValues = React.useMemo(
@@ -94,7 +94,7 @@ export function PassengerFormPage() {
   }, [selectedFlight, navigate]);
 
   useEffect(() => {
-    reset(defaultValues);
+    reset();
   }, [passengerCount, reset]);
 
   const onSubmit = (data) => {
@@ -110,6 +110,12 @@ export function PassengerFormPage() {
 
   if (!selectedFlight) return null;
 
+  const handlePassengerCountChange = (raw) => {
+    if (!searchParams) return;
+    const n = Math.min(9, Math.max(1, Number.parseInt(String(raw), 10) || 1));
+    setSearchParams({ ...searchParams, passengers: n });
+  };
+
   return (
     <>
       <PageHeader
@@ -119,6 +125,18 @@ export function PassengerFormPage() {
       <div className="container">
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="content-section">
+            <div className="form-group" style={{ marginBottom: '1rem' }}>
+              <label htmlFor="booking-passenger-count">Travellers</label>
+              <input
+                id="booking-passenger-count"
+                data-testid="booking-passenger-count"
+                type="number"
+                min={1}
+                max={9}
+                value={passengerCount}
+                onChange={(e) => handlePassengerCountChange(e.target.value)}
+              />
+            </div>
             <PassengerFields
               passengerCount={passengerCount}
               register={register}
